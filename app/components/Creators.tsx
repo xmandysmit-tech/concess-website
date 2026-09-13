@@ -7,19 +7,19 @@ const creators = [
     name: "Enzo Knol",
     followers: "7,9M+ Followers",
     platforms: ["YouTube", "Instagram", "TikTok", "Snapchat"],
-    img: "/images/creators/enzo_knol.jpg",
+    img: "https://pub-0a2268ca13214dd581503b40f591998c.r2.dev/images/creators/enzo_knol.jpg",
   },
   {
     name: "Myron Koops",
     followers: "2,1M+ Followers",
     platforms: ["YouTube", "Instagram", "TikTok", "Snapchat"],
-    img: "/images/creators/myron_koops.jpg",
+    img: "https://pub-0a2268ca13214dd581503b40f591998c.r2.dev/images/creators/myron_koops.jpg",
   },
   {
     name: "De Bennies",
     followers: "373K+ Followers",
     platforms: ["Instagram", "TikTok", "Podimo", "Spotify"],
-    img: "/images/creators/de_bennies.jpg",
+    img: "https://pub-0a2268ca13214dd581503b40f591998c.r2.dev/images/creators/de_bennies.jpg",
   },
 ];
 

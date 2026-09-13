@@ -4,18 +4,18 @@ import CTAFooter from "../components/CTAFooter";
 import { creators, partnershipCases } from "../data/content";
 
 const polaroids = [
-  { src: "/images/402-AutoMotive-x-Enzo-Knol-1.png",  rot: -6,  top: "-5%",  left: "-2%" },
-  { src: "/images/Vrouwmishow_Concess.png",            rot:  4,  top: "-6%",  left: "14%" },
-  { src: "/images/Bennies-x-Air-up.png",              rot: -3,  top: "-4%",  left: "30%" },
-  { src: "/images/creators/Myron_banner.png",                   rot:  6,  top: "-7%",  left: "47%" },
-  { src: "/images/Vrouwmibo-x-Subway.png",            rot: -5,  top: "-5%",  left: "63%" },
-  { src: "/images/De-bennies-concess.jpg",            rot:  3,  top: "-6%",  left: "79%" },
-  { src: "/images/creators/enzo_banner.png",                   rot:  7,  top: "35%",  left: "-3%" },
-  { src: "/images/Bookbeattest-1.png",                rot: -4,  top: "33%",  left: "13%" },
-  { src: "/images/Snuggstest-1.png",                  rot:  2,  top: "37%",  left: "29%" },
-  { src: "/images/EnzoKnol_Concess.png",              rot: -6,  top: "32%",  left: "46%" },
-  { src: "/images/Vrouwmibo-concess-1024x756.jpg",    rot:  5,  top: "35%",  left: "63%" },
-  { src: "/images/LOGtest-1.png",                     rot: -3,  top: "33%",  left: "80%" },
+  { src: "https://pub-0a2268ca13214dd581503b40f591998c.r2.dev/images/partnerships/enzo/402-automotive.png",  rot: -6,  top: "-5%",  left: "-2%" },
+  { src: "https://pub-0a2268ca13214dd581503b40f591998c.r2.dev/images/studio/Vrouwmishow_Concess.png",                       rot:  4,  top: "-6%",  left: "14%" },
+  { src: "https://pub-0a2268ca13214dd581503b40f591998c.r2.dev/images/partnerships/de-bennies/air-up/cover.png",             rot: -3,  top: "-4%",  left: "30%" },
+  { src: "https://pub-0a2268ca13214dd581503b40f591998c.r2.dev/images/creators/Myron_banner.png",                            rot:  6,  top: "-7%",  left: "47%" },
+  { src: "https://pub-0a2268ca13214dd581503b40f591998c.r2.dev/images/partnerships/vrouwmibo/subway.png",        rot: -5,  top: "-5%",  left: "63%" },
+  { src: "https://pub-0a2268ca13214dd581503b40f591998c.r2.dev/images/studio/De-bennies-concess.jpg",                        rot:  3,  top: "-6%",  left: "79%" },
+  { src: "https://pub-0a2268ca13214dd581503b40f591998c.r2.dev/images/creators/enzo_banner.png",                             rot:  7,  top: "35%",  left: "-3%" },
+  { src: "https://pub-0a2268ca13214dd581503b40f591998c.r2.dev/images/partnerships/myron/bookbeat.png",             rot: -4,  top: "33%",  left: "13%" },
+  { src: "https://pub-0a2268ca13214dd581503b40f591998c.r2.dev/images/partnerships/myron/snuggs.png",               rot:  2,  top: "37%",  left: "29%" },
+  { src: "https://pub-0a2268ca13214dd581503b40f591998c.r2.dev/images/partnerships/enzo/enzo-active-pixel.png",           rot: -6,  top: "32%",  left: "46%" },
+  { src: "https://pub-0a2268ca13214dd581503b40f591998c.r2.dev/images/studio/Vrouwmibo-concess-1024x756.jpg",               rot:  5,  top: "35%",  left: "63%" },
+  { src: "https://pub-0a2268ca13214dd581503b40f591998c.r2.dev/images/partnerships/enzo/log.png",                    rot: -3,  top: "33%",  left: "80%" },
 ];
 
 function PlatformIcon({ platform }: { platform: string }) {
@@ -31,9 +31,9 @@ function PlatformIcon({ platform }: { platform: string }) {
 }
 
 const creatorPortraits: Record<string, string> = {
-  "Enzo Knol": "/images/creators/enzo_knol.jpg",
-  "Myron Koops": "/images/creators/myron_koops.jpg",
-  "De Bennies": "/images/creators/de_bennies.jpg",
+  "Enzo Knol": "https://pub-0a2268ca13214dd581503b40f591998c.r2.dev/images/creators/enzo_knol.jpg",
+  "Myron Koops": "https://pub-0a2268ca13214dd581503b40f591998c.r2.dev/images/creators/myron_koops.jpg",
+  "De Bennies": "https://pub-0a2268ca13214dd581503b40f591998c.r2.dev/images/creators/de_bennies.jpg",
 };
 
 export default function CreatorsPage() {

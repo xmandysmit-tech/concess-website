@@ -58,7 +58,7 @@ export const metadata: Metadata = {
       "Social agency en productiehuis. Management van Enzo Knol, Myron Koops en De Bennies. Strategische samenwerkingen tussen merken en creators.",
     images: [
       {
-        url: "/images/creators/enzo_banner.png",
+        url: "https://pub-0a2268ca13214dd581503b40f591998c.r2.dev/images/creators/enzo_banner.png",
         width: 1200,
         height: 630,
         alt: "Concess Social Agency Nederland",
@@ -70,7 +70,7 @@ export const metadata: Metadata = {
     title: "Concess | Social Agency & Influencer Management",
     description:
       "Social agency en productiehuis. Management van Enzo Knol, Myron Koops en De Bennies.",
-    images: ["/images/creators/enzo_banner.png"],
+    images: ["https://pub-0a2268ca13214dd581503b40f591998c.r2.dev/images/creators/enzo_banner.png"],
   },
   alternates: {
     canonical: "https://concess.nl",
