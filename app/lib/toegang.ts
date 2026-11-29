@@ -1,4 +1,4 @@
-import { createHmac, createHash, timingSafeEqual } from "crypto";
+import { createHmac, createHash, randomBytes, timingSafeEqual } from "crypto";
 
 // Tijdelijk slot op de site. Aan/uit via env-variabele SITE_SLOT=aan.
 export const SLOT_AAN = () => process.env.SITE_SLOT === "aan";
@@ -9,7 +9,11 @@ export const PAS_COOKIE = "concess_pas";
 export const SESSIE_COOKIE = "concess_review";
 export const ADMIN_COOKIE = "concess_logboek";
 
-const GEHEIM = () => process.env.TOEGANG_GEHEIM || "dev-geheim-alleen-lokaal";
+// Zonder TOEGANG_GEHEIM in productie: willekeurige sleutel, dan werkt geen enkele
+// cookie en blijft het slot dicht (nooit terugvallen op een bekende sleutel).
+const NOODSLEUTEL = randomBytes(32).toString("hex");
+const GEHEIM = () =>
+  process.env.TOEGANG_GEHEIM || (process.env.NODE_ENV === "production" ? NOODSLEUTEL : "dev-geheim-alleen-lokaal");
 
 // ---------- Ondertekende tokens (cookie) ----------
 
