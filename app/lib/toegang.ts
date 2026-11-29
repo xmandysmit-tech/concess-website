@@ -111,7 +111,7 @@ export async function tel(sleutel: string, seconden: number): Promise<number> {
 
 export type LogRegel = {
   tijd: string;
-  type: "code_aangevraagd" | "ingelogd" | "foute_code" | "geweigerd" | "bekeken" | "geblokkeerd";
+  type: "code_aangevraagd" | "ingelogd" | "foute_code" | "geweigerd" | "bekeken" | "geblokkeerd" | "slotpagina";
   email: string;
   pagina?: string;
   ip: string;

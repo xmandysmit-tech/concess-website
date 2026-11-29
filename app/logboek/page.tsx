@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 
 type Regel = {
   tijd: string;
-  type: "code_aangevraagd" | "ingelogd" | "foute_code" | "geweigerd" | "bekeken" | "geblokkeerd";
+  type: "code_aangevraagd" | "ingelogd" | "foute_code" | "geweigerd" | "bekeken" | "geblokkeerd" | "slotpagina";
   email: string;
   pagina?: string;
   ip: string;
@@ -33,6 +33,7 @@ const TYPE_LABEL: Record<Regel["type"], { tekst: string; kleur: string }> = {
   geweigerd: { tekst: "Geweigerd", kleur: "#b5543c" },
   bekeken: { tekst: "Pagina bekeken", kleur: "#5b7a99" },
   geblokkeerd: { tekst: "Geblokkeerd", kleur: "#c9a227" },
+  slotpagina: { tekst: "Slotpagina bezocht", kleur: "#B8B3AD" },
 };
 
 const PAGINA_NAAM: Record<string, string> = { "/": "Home", "/over-ons": "Over ons" };
@@ -61,7 +62,7 @@ export default function LogboekPage() {
   const [regels, setRegels] = useState<Regel[]>([]);
   const [ww, setWw] = useState("");
   const [fout, setFout] = useState("");
-  const [filter, setFilter] = useState<"alles" | "ingelogd" | "bekeken" | "mislukt">("ingelogd");
+  const [filter, setFilter] = useState<"alles" | "ingelogd" | "bekeken" | "slotpagina" | "mislukt">("ingelogd");
   const [zoek, setZoek] = useState("");
 
   const laad = useCallback(async () => {
@@ -95,6 +96,7 @@ export default function LogboekPage() {
     return regels.filter((r) => {
       if (filter === "ingelogd" && r.type !== "ingelogd") return false;
       if (filter === "bekeken" && r.type !== "bekeken") return false;
+      if (filter === "slotpagina" && r.type !== "slotpagina") return false;
       if (filter === "mislukt" && r.type !== "foute_code" && r.type !== "geweigerd" && r.type !== "geblokkeerd") return false;
       return !q || r.email.includes(q) || r.ip.includes(q) || locatie(r).toLowerCase().includes(q) || (r.pagina || "").includes(q);
     });
@@ -179,11 +181,12 @@ export default function LogboekPage() {
 
         {fout && <p className="text-red-500 text-sm mb-6">{fout}</p>}
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-10">
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-3 mb-10">
           {[
             ["Personen ingelogd", personen.length],
             ["Keer ingelogd", regels.filter((r) => r.type === "ingelogd").length],
             ["Pagina's bekeken", regels.filter((r) => r.type === "bekeken").length],
+            ["Bezoekers slotpagina", new Set(regels.filter((r) => r.type === "slotpagina").map((r) => r.ip)).size],
             ["Geblokkeerd of mislukt", regels.filter((r) => r.type === "foute_code" || r.type === "geweigerd" || r.type === "geblokkeerd").length],
           ].map(([label, waarde]) => (
             <div key={label} className="bg-white rounded-2xl px-5 py-4" style={{ border: "1px solid var(--color-linen-300)" }}>
@@ -196,6 +199,7 @@ export default function LogboekPage() {
         <div className="flex flex-wrap items-center gap-2 mb-4">
           {tab("ingelogd", "Ingelogd")}
           {tab("bekeken", "Bekeken")}
+          {tab("slotpagina", "Bezoeken slotpagina")}
           {tab("mislukt", "Geblokkeerd / mislukt")}
           {tab("alles", "Alles")}
           <input

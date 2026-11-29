@@ -17,6 +17,13 @@ export function proxy(req: NextRequest, event: NextFetchEvent) {
   if (!SLOT_AAN()) return NextResponse.next();
 
   const pad = req.nextUrl.pathname;
+
+  // Elk bezoek aan de slotpagina komt in het logboek (alleen IP en locatie)
+  if (pad === "/toegang" && isPaginaLading(req) && !isBot(req.headers)) {
+    const naar = req.nextUrl.searchParams.get("naar") || "/";
+    event.waitUntil(schrijfLog("slotpagina", "", req.headers, naar.split("?")[0]));
+  }
+
   if (VRIJ.some((v) => pad === v || pad.startsWith(v + "/"))) return NextResponse.next();
 
   // Ingelogd (sessie verloopt vanzelf na TOEGANG_MINUTEN)
@@ -30,8 +37,6 @@ export function proxy(req: NextRequest, event: NextFetchEvent) {
   if (pad.startsWith("/api/") || !isPaginaLading(req)) {
     return NextResponse.json({ error: "Geen toegang" }, { status: 401 });
   }
-
-  if (!isBot(req.headers)) event.waitUntil(schrijfLog("geblokkeerd", "", req.headers, pad));
 
   const url = req.nextUrl.clone();
   url.pathname = "/toegang";
