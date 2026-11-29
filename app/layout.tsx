@@ -3,6 +3,8 @@ import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/Navbar";
 import { Analytics } from "@vercel/analytics/next";
+import PaginaTracker from "./components/PaginaTracker";
+import { SLOT_AAN } from "./lib/toegang";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -147,6 +149,7 @@ export default function RootLayout({
         <Navbar />
         {children}
         <Analytics />
+        {SLOT_AAN() && <PaginaTracker />}
       </body>
     </html>
   );

@@ -11,7 +11,8 @@ export default function ToegangPage() {
   const [bezig, setBezig] = useState(false);
 
   async function post(url: string, data: object) {
-    const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+    const naar = new URLSearchParams(window.location.search).get("naar") || "/";
+    const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...data, naar }) });
     const json = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(json.error || "Er ging iets mis.");
     return json;

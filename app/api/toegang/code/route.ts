@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { randomInt } from "crypto";
 import { Resend } from "resend";
-import { bezoekerInfo, emailToegestaan, hashCode, opslagKlaar, schrijfLog, tel, zet } from "../../../lib/toegang";
+import { veiligePad, bezoekerInfo, emailToegestaan, hashCode, opslagKlaar, schrijfLog, tel, zet } from "../../../lib/toegang";
 
 const GELDIG_MINUTEN = 10;
 
@@ -12,6 +12,7 @@ export async function POST(req: NextRequest) {
 
   const body = await req.json().catch(() => ({}));
   const email = String(body.email || "").trim().toLowerCase();
+  const pagina = veiligePad(body.naar);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 200) {
     return NextResponse.json({ error: "Vul een geldig e-mailadres in." }, { status: 400 });
   }
@@ -24,7 +25,7 @@ export async function POST(req: NextRequest) {
   }
 
   if (!emailToegestaan(email)) {
-    await schrijfLog("geweigerd", email, req.headers);
+    await schrijfLog("geweigerd", email, req.headers, pagina);
     return NextResponse.json({ error: "Dit e-mailadres heeft geen toegang." }, { status: 403 });
   }
 
@@ -56,6 +57,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Mail is nog niet ingesteld." }, { status: 503 });
   }
 
-  await schrijfLog("code_aangevraagd", email, req.headers);
+  await schrijfLog("code_aangevraagd", email, req.headers, pagina);
   return NextResponse.json({ ok: true });
 }

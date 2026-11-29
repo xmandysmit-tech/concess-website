@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useState } from "react";
 import Image from "next/image";
 
@@ -31,12 +32,12 @@ export default function Creators() {
           <span className="text-[10px] tracking-widest2 uppercase text-taupe-500">
             Creators
           </span>
-          <a
+          <Link
             href="/creators"
             className="flex items-center gap-2 text-xs tracking-wider uppercase text-linen-400 hover:text-linen-200 transition-colors"
           >
             Meer over de creators <span className="text-base">→</span>
-          </a>
+          </Link>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -53,7 +54,7 @@ function CreatorCard({ creator }: { creator: (typeof creators)[0] }) {
   const [hovered, setHovered] = useState(false);
 
   return (
-    <a
+    <Link
       href={`/creators#${creator.name.toLowerCase().replace(/\s/g, "-")}`}
       className="relative overflow-hidden rounded-2xl cursor-pointer min-h-[320px] flex flex-col justify-end p-7 group"
       onMouseEnter={() => setHovered(true)}
@@ -95,6 +96,6 @@ function CreatorCard({ creator }: { creator: (typeof creators)[0] }) {
       >
         <span className="text-white text-sm">→</span>
       </div>
-    </a>
+    </Link>
   );
 }

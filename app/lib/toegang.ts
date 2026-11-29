@@ -104,8 +104,9 @@ export async function tel(sleutel: string, seconden: number): Promise<number> {
 
 export type LogRegel = {
   tijd: string;
-  type: "code_aangevraagd" | "ingelogd" | "foute_code" | "geweigerd";
+  type: "code_aangevraagd" | "ingelogd" | "foute_code" | "geweigerd" | "bekeken" | "geblokkeerd";
   email: string;
+  pagina?: string;
   ip: string;
   land: string;
   stad: string;
@@ -126,8 +127,8 @@ export function bezoekerInfo(headers: Headers) {
   };
 }
 
-export async function schrijfLog(type: LogRegel["type"], email: string, headers: Headers) {
-  const regel: LogRegel = { tijd: new Date().toISOString(), type, email, ...bezoekerInfo(headers) };
+export async function schrijfLog(type: LogRegel["type"], email: string, headers: Headers, pagina?: string) {
+  const regel: LogRegel = { tijd: new Date().toISOString(), type, email, pagina: pagina ? pagina.slice(0, 200) : undefined, ...bezoekerInfo(headers) };
   try {
     if (gebruikRedis()) {
       await redis(["LPUSH", LOG_SLEUTEL, JSON.stringify(regel)]);
@@ -157,6 +158,8 @@ export function emailToegestaan(email: string) {
   if (lijst.length === 0) return true;
   return lijst.some((r) => (r.startsWith("@") ? email.endsWith(r) : email === r));
 }
+
+export const isBot = (headers: Headers) => /bot|crawl|spider|slurp|preview|facebookexternalhit|curl|wget|python|headless/i.test(headers.get("user-agent") || "");
 
 export function veiligePad(pad: unknown) {
   return typeof pad === "string" && pad.startsWith("/") && !pad.startsWith("//") && !pad.startsWith("/\\") ? pad : "/";

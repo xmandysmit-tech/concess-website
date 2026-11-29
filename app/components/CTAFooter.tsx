@@ -1,3 +1,4 @@
+import Link from "next/link";
 export default function CTAFooter() {
   return (
     <>
@@ -17,12 +18,12 @@ export default function CTAFooter() {
               We build long-term partnerships.
             </span>
           </h2>
-          <a
+          <Link
             href="/contact"
             className="shrink-0 inline-flex items-center gap-3 bg-linen-200 text-dark-900 px-8 py-4 rounded-full text-xs tracking-widest uppercase font-sans transition-all duration-300 hover:bg-white"
           >
             Contact <span className="text-sm leading-none">→</span>
-          </a>
+          </Link>
         </div>
       </section>
 
@@ -38,13 +39,13 @@ export default function CTAFooter() {
 
           <div className="flex flex-nowrap justify-center gap-3 md:gap-8">
             {["Creators", "Partnerships", "Studio", "Over ons", "Contact"].map((item) => (
-              <a
+              <Link
                 key={item}
                 href={`/${item.toLowerCase().replace(/ /g, "-")}`}
                 className="text-[9px] md:text-[10px] tracking-widest uppercase text-linen-300/50 hover:text-linen-300 transition-colors whitespace-nowrap"
               >
                 {item}
-              </a>
+              </Link>
             ))}
           </div>
 

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { PAS_COOKIE, gelijk, haal, hashCode, maakToken, schrijfLog, wis, zet } from "../../../lib/toegang";
+import { veiligePad, PAS_COOKIE, gelijk, haal, hashCode, maakToken, schrijfLog, wis, zet } from "../../../lib/toegang";
 
 const MAX_POGINGEN = 5;
 
@@ -7,6 +7,7 @@ export async function POST(req: NextRequest) {
   const body = await req.json().catch(() => ({}));
   const email = String(body.email || "").trim().toLowerCase();
   const code = String(body.code || "").replace(/\D/g, "");
+  const pagina = veiligePad(body.naar);
 
   const sleutel = `toegang:code:${email}`;
   const opgeslagen = await haal(sleutel);
@@ -18,7 +19,7 @@ export async function POST(req: NextRequest) {
 
   if (code.length !== 6 || !gelijk(hashCode(email, code), data.hash)) {
     data.pogingen += 1;
-    await schrijfLog("foute_code", email, req.headers);
+    await schrijfLog("foute_code", email, req.headers, pagina);
     if (data.pogingen >= MAX_POGINGEN) {
       await wis(sleutel);
       return NextResponse.json({ error: "Te vaak fout. Vraag een nieuwe code aan." }, { status: 400 });
@@ -28,7 +29,7 @@ export async function POST(req: NextRequest) {
   }
 
   await wis(sleutel);
-  await schrijfLog("ingelogd", email, req.headers);
+  await schrijfLog("ingelogd", email, req.headers, pagina);
 
   // Eenmalige pas: 1 minuut geldig, wordt bij de eerstvolgende paginalading verbruikt
   const res = NextResponse.json({ ok: true });

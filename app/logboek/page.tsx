@@ -3,8 +3,9 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 
 type Regel = {
   tijd: string;
-  type: "code_aangevraagd" | "ingelogd" | "foute_code" | "geweigerd";
+  type: "code_aangevraagd" | "ingelogd" | "foute_code" | "geweigerd" | "bekeken" | "geblokkeerd";
   email: string;
+  pagina?: string;
   ip: string;
   land: string;
   stad: string;
@@ -16,7 +17,17 @@ const TYPE_LABEL: Record<Regel["type"], { tekst: string; kleur: string }> = {
   code_aangevraagd: { tekst: "Code aangevraagd", kleur: "#96897F" },
   foute_code: { tekst: "Foute code", kleur: "#b5543c" },
   geweigerd: { tekst: "Geweigerd", kleur: "#b5543c" },
+  bekeken: { tekst: "Pagina bekeken", kleur: "#5b7a99" },
+  geblokkeerd: { tekst: "Geblokkeerd", kleur: "#c9a227" },
 };
+
+const PAGINA_NAAM: Record<string, string> = { "/": "Home", "/over-ons": "Over ons" };
+function paginaNaam(p?: string) {
+  if (!p) return "";
+  if (PAGINA_NAAM[p]) return PAGINA_NAAM[p];
+  const delen = p.split("/").filter(Boolean).map((d) => decodeURIComponent(d).replace(/-/g, " "));
+  return delen.map((d) => d.charAt(0).toUpperCase() + d.slice(1)).join(" › ");
+}
 
 const sans = { fontFamily: "var(--font-sans)" };
 const serif = { fontFamily: "'DM Serif Display', Georgia, serif" };
@@ -36,7 +47,7 @@ export default function LogboekPage() {
   const [regels, setRegels] = useState<Regel[]>([]);
   const [ww, setWw] = useState("");
   const [fout, setFout] = useState("");
-  const [filter, setFilter] = useState<"alles" | "ingelogd" | "mislukt">("ingelogd");
+  const [filter, setFilter] = useState<"alles" | "ingelogd" | "bekeken" | "mislukt">("ingelogd");
   const [zoek, setZoek] = useState("");
 
   const laad = useCallback(async () => {
@@ -69,8 +80,9 @@ export default function LogboekPage() {
     const q = zoek.trim().toLowerCase();
     return regels.filter((r) => {
       if (filter === "ingelogd" && r.type !== "ingelogd") return false;
-      if (filter === "mislukt" && r.type !== "foute_code" && r.type !== "geweigerd") return false;
-      return !q || r.email.includes(q) || r.ip.includes(q) || r.stad.toLowerCase().includes(q);
+      if (filter === "bekeken" && r.type !== "bekeken") return false;
+      if (filter === "mislukt" && r.type !== "foute_code" && r.type !== "geweigerd" && r.type !== "geblokkeerd") return false;
+      return !q || r.email.includes(q) || r.ip.includes(q) || r.stad.toLowerCase().includes(q) || (r.pagina || "").includes(q);
     });
   }, [regels, filter, zoek]);
 
@@ -86,8 +98,8 @@ export default function LogboekPage() {
   }, [regels]);
 
   function exporteer() {
-    const kop = ["Tijd", "Type", "E-mail", "IP-adres", "Land", "Stad", "Browser"];
-    const rijen = zichtbaar.map((r) => [datum(r.tijd), TYPE_LABEL[r.type].tekst, r.email, r.ip, r.land, r.stad, r.browser]);
+    const kop = ["Tijd", "Type", "E-mail", "Pagina", "IP-adres", "Land", "Stad", "Browser"];
+    const rijen = zichtbaar.map((r) => [datum(r.tijd), TYPE_LABEL[r.type].tekst, r.email, r.pagina || "", r.ip, r.land, r.stad, r.browser]);
     const csv = [kop, ...rijen].map((rij) => rij.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(";")).join("\n");
     const url = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" }));
     const a = document.createElement("a");
@@ -157,8 +169,8 @@ export default function LogboekPage() {
           {[
             ["Personen ingelogd", personen.length],
             ["Keer ingelogd", regels.filter((r) => r.type === "ingelogd").length],
-            ["Codes aangevraagd", regels.filter((r) => r.type === "code_aangevraagd").length],
-            ["Mislukte pogingen", regels.filter((r) => r.type === "foute_code" || r.type === "geweigerd").length],
+            ["Pagina's bekeken", regels.filter((r) => r.type === "bekeken").length],
+            ["Geblokkeerd of mislukt", regels.filter((r) => r.type === "foute_code" || r.type === "geweigerd" || r.type === "geblokkeerd").length],
           ].map(([label, waarde]) => (
             <div key={label} className="bg-white rounded-2xl px-5 py-4" style={{ border: "1px solid var(--color-linen-300)" }}>
               <p className="text-2xl" style={{ color: "var(--color-dark-900)" }}>{waarde}</p>
@@ -169,12 +181,13 @@ export default function LogboekPage() {
 
         <div className="flex flex-wrap items-center gap-2 mb-4">
           {tab("ingelogd", "Ingelogd")}
-          {tab("mislukt", "Mislukt")}
+          {tab("bekeken", "Bekeken")}
+          {tab("mislukt", "Geblokkeerd / mislukt")}
           {tab("alles", "Alles")}
           <input
             value={zoek}
             onChange={(e) => setZoek(e.target.value)}
-            placeholder="Zoek op e-mail, IP of stad"
+            placeholder="Zoek op e-mail, pagina, IP of stad"
             className="ml-auto px-4 py-2 rounded-full text-xs outline-none w-64 max-w-full bg-white"
             style={{ border: "1px solid var(--color-linen-300)" }}
           />
@@ -184,14 +197,14 @@ export default function LogboekPage() {
           <table className="w-full text-sm">
             <thead>
               <tr className="text-left text-xs" style={{ color: "var(--color-taupe-500)", borderBottom: "1px solid var(--color-linen-300)" }}>
-                {["Tijd", "Wat", "E-mail", "IP-adres", "Locatie", "Apparaat"].map((k) => (
+                {["Tijd", "Wat", "E-mail", "Pagina", "IP-adres", "Locatie", "Apparaat"].map((k) => (
                   <th key={k} className="font-normal px-5 py-3 whitespace-nowrap">{k}</th>
                 ))}
               </tr>
             </thead>
             <tbody>
               {zichtbaar.length === 0 && (
-                <tr><td colSpan={6} className="px-5 py-10 text-center" style={{ color: "var(--color-taupe-500)" }}>Nog niks te zien.</td></tr>
+                <tr><td colSpan={7} className="px-5 py-10 text-center" style={{ color: "var(--color-taupe-500)" }}>Nog niks te zien.</td></tr>
               )}
               {zichtbaar.map((r, i) => (
                 <tr key={i} style={{ borderBottom: "1px solid var(--color-linen-100)", color: "var(--color-dark-800)" }}>
@@ -202,7 +215,8 @@ export default function LogboekPage() {
                       {TYPE_LABEL[r.type].tekst}
                     </span>
                   </td>
-                  <td className="px-5 py-3">{r.email}</td>
+                  <td className="px-5 py-3">{r.email || <span style={{ color: "var(--color-taupe-400)" }}>Onbekend</span>}</td>
+                  <td className="px-5 py-3 whitespace-nowrap" title={r.pagina}>{paginaNaam(r.pagina)}</td>
                   <td className="px-5 py-3 whitespace-nowrap font-mono text-xs">{r.ip}</td>
                   <td className="px-5 py-3 whitespace-nowrap">{[r.stad, r.land].filter(Boolean).join(", ") || "Onbekend"}</td>
                   <td className="px-5 py-3 whitespace-nowrap" title={r.browser}>{apparaat(r.browser)}</td>

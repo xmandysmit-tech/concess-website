@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 
 export default function Hero() {
   return (
@@ -56,12 +57,12 @@ export default function Hero() {
               Bekijk ons werk
               <span className="text-base">→</span>
             </a>
-            <a
+            <Link
               href="/contact"
               className="inline-flex items-center gap-3 border border-linen-300/30 text-linen-200 px-6 py-3.5 rounded-full text-xs tracking-widest uppercase font-sans transition-all duration-300 hover:border-linen-300/70"
             >
               Contact
-            </a>
+            </Link>
           </div>
         </div>
       </div>

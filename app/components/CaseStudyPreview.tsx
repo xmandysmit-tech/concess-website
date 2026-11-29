@@ -1,3 +1,4 @@
+import Link from "next/link";
 export default function CaseStudyPreview() {
   return (
     <section className="py-24 bg-linen-100">
@@ -34,12 +35,12 @@ export default function CaseStudyPreview() {
                 </span>
               ))}
             </div>
-            <a
+            <Link
               href="/werk/loreal-myron"
               className="inline-flex items-center gap-3 text-xs tracking-widest uppercase text-dark-900 border-b border-dark-700 pb-1 hover:opacity-60 transition-opacity"
             >
               Bekijk case study <span>→</span>
-            </a>
+            </Link>
           </div>
 
           {/* Image placeholder */}

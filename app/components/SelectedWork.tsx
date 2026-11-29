@@ -75,12 +75,12 @@ export default function SelectedWork() {
         <span className="text-[10px] tracking-widest2 uppercase text-taupe-500">
           Recente projecten
         </span>
-        <a
+        <Link
           href="/partnerships"
           className="flex items-center gap-2 text-xs tracking-wider uppercase text-dark-700 hover:text-dark-900 transition-colors"
         >
           Bekijk alle partnerships <span className="text-base">→</span>
-        </a>
+        </Link>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 md:grid-rows-2 gap-3 md:h-[500px]">

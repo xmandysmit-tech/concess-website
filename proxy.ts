@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { SLOT_AAN, PAS_COOKIE, SESSIE_COOKIE, leesToken, maakToken } from "./app/lib/toegang";
+import type { NextFetchEvent } from "next/server";
+import { SLOT_AAN, PAS_COOKIE, SESSIE_COOKIE, isBot, leesToken, maakToken, schrijfLog } from "./app/lib/toegang";
 
 // Paden die altijd bereikbaar zijn, ook als de site op slot staat
 const VRIJ = ["/toegang", "/api/toegang", "/logboek", "/api/logboek", "/robots.txt"];
@@ -25,7 +26,7 @@ function cookieOpties(maxAge?: number) {
   };
 }
 
-export function proxy(req: NextRequest) {
+export function proxy(req: NextRequest, event: NextFetchEvent) {
   if (!SLOT_AAN()) return NextResponse.next();
 
   const pad = req.nextUrl.pathname;
@@ -44,15 +45,23 @@ export function proxy(req: NextRequest) {
       res.headers.set("Cache-Control", "private, no-store");
       return res;
     }
-  } else if (leesToken(req.cookies.get(SESSIE_COOKIE)?.value)) {
-    const res = NextResponse.next();
-    res.headers.set("Cache-Control", "private, no-store");
-    return res;
+  } else {
+    const email = leesToken(req.cookies.get(SESSIE_COOKIE)?.value);
+    if (email) {
+      // Bekeken pagina's worden gelogd via PaginaTracker (/api/toegang/bekeken)
+      const res = NextResponse.next();
+      res.headers.set("Cache-Control", "private, no-store");
+      return res;
+    }
   }
 
   if (pad.startsWith("/api/") || !isPaginaLading(req)) {
     return NextResponse.json({ error: "Geen toegang" }, { status: 401 });
   }
+
+  // Geblokkeerde poging. Was iemand eerder ingelogd (bijv. na verversen), dan weten we wie.
+  const vorige = leesToken(req.cookies.get(SESSIE_COOKIE)?.value) || "";
+  if (!isBot(req.headers)) event.waitUntil(schrijfLog("geblokkeerd", vorige, req.headers, pad));
 
   const url = req.nextUrl.clone();
   url.pathname = "/toegang";
