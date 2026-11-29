@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { veiligePad, PAS_COOKIE, gelijk, haal, hashCode, maakToken, schrijfLog, wis, zet } from "../../../lib/toegang";
+import { veiligePad, SESSIE_COOKIE, sessieMinuten, gelijk, haal, hashCode, maakToken, schrijfLog, wis, zet } from "../../../lib/toegang";
 
 const MAX_POGINGEN = 5;
 
@@ -31,14 +31,15 @@ export async function POST(req: NextRequest) {
   await wis(sleutel);
   await schrijfLog("ingelogd", email, req.headers, pagina);
 
-  // Eenmalige pas: 1 minuut geldig, wordt bij de eerstvolgende paginalading verbruikt
+  // Ingelogd voor sessieMinuten(); daarna terug naar het slot
+  const seconden = sessieMinuten() * 60;
   const res = NextResponse.json({ ok: true });
-  res.cookies.set(PAS_COOKIE, maakToken(email, 60), {
+  res.cookies.set(SESSIE_COOKIE, maakToken(email, seconden), {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
     path: "/",
-    maxAge: 60,
+    maxAge: seconden,
   });
   return res;
 }

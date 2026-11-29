@@ -3,14 +3,17 @@ import { createHmac, createHash, randomBytes, timingSafeEqual } from "crypto";
 // Tijdelijk slot op de site. Aan/uit via env-variabele SITE_SLOT=aan.
 export const SLOT_AAN = () => process.env.SITE_SLOT === "aan";
 
-// PAS_COOKIE: eenmalig, geldt voor precies 1 paginalading na het inloggen.
-// SESSIE_COOKIE: voor doorklikken binnen de site; verversen logt je uit.
-export const PAS_COOKIE = "concess_pas";
 export const SESSIE_COOKIE = "concess_review";
 export const ADMIN_COOKIE = "concess_logboek";
 
 // Zonder TOEGANG_GEHEIM in productie: willekeurige sleutel, dan werkt geen enkele
 // cookie en blijft het slot dicht (nooit terugvallen op een bekende sleutel).
+// Hoelang iemand ingelogd blijft na het invullen van de code (standaard 5 minuten)
+export function sessieMinuten() {
+  const m = Number(process.env.TOEGANG_MINUTEN);
+  return Number.isFinite(m) && m > 0 ? m : 5;
+}
+
 const NOODSLEUTEL = randomBytes(32).toString("hex");
 const GEHEIM = () =>
   process.env.TOEGANG_GEHEIM || (process.env.NODE_ENV === "production" ? NOODSLEUTEL : "dev-geheim-alleen-lokaal");
@@ -113,7 +116,11 @@ export type LogRegel = {
   pagina?: string;
   ip: string;
   land: string;
+  regio?: string;
+  postcode?: string;
   stad: string;
+  lat?: string;
+  lon?: string;
   browser: string;
 };
 
@@ -126,7 +133,11 @@ export function bezoekerInfo(headers: Headers) {
   return {
     ip,
     land: headers.get("x-vercel-ip-country") || "",
+    regio: headers.get("x-vercel-ip-country-region") || "",
+    postcode: headers.get("x-vercel-ip-postal-code") || "",
     stad: stad ? decodeURIComponent(stad) : "",
+    lat: headers.get("x-vercel-ip-latitude") || "",
+    lon: headers.get("x-vercel-ip-longitude") || "",
     browser: headers.get("user-agent") || "",
   };
 }

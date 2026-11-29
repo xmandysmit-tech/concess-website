@@ -8,9 +8,23 @@ type Regel = {
   pagina?: string;
   ip: string;
   land: string;
+  regio?: string;
+  postcode?: string;
   stad: string;
+  lat?: string;
+  lon?: string;
   browser: string;
 };
+
+const PROVINCIE: Record<string, string> = {
+  DR: "Drenthe", FL: "Flevoland", FR: "Friesland", GE: "Gelderland", GR: "Groningen", LI: "Limburg",
+  NB: "Noord-Brabant", NH: "Noord-Holland", OV: "Overijssel", UT: "Utrecht", ZE: "Zeeland", ZH: "Zuid-Holland",
+};
+
+function locatie(r: Regel) {
+  const regio = r.land === "NL" && r.regio ? PROVINCIE[r.regio] || r.regio : r.regio;
+  return [r.postcode, r.stad, regio, r.land].filter(Boolean).join(", ");
+}
 
 const TYPE_LABEL: Record<Regel["type"], { tekst: string; kleur: string }> = {
   ingelogd: { tekst: "Ingelogd", kleur: "#3f7a4f" },
@@ -82,7 +96,7 @@ export default function LogboekPage() {
       if (filter === "ingelogd" && r.type !== "ingelogd") return false;
       if (filter === "bekeken" && r.type !== "bekeken") return false;
       if (filter === "mislukt" && r.type !== "foute_code" && r.type !== "geweigerd" && r.type !== "geblokkeerd") return false;
-      return !q || r.email.includes(q) || r.ip.includes(q) || r.stad.toLowerCase().includes(q) || (r.pagina || "").includes(q);
+      return !q || r.email.includes(q) || r.ip.includes(q) || locatie(r).toLowerCase().includes(q) || (r.pagina || "").includes(q);
     });
   }, [regels, filter, zoek]);
 
@@ -98,8 +112,8 @@ export default function LogboekPage() {
   }, [regels]);
 
   function exporteer() {
-    const kop = ["Tijd", "Type", "E-mail", "Pagina", "IP-adres", "Land", "Stad", "Browser"];
-    const rijen = zichtbaar.map((r) => [datum(r.tijd), TYPE_LABEL[r.type].tekst, r.email, r.pagina || "", r.ip, r.land, r.stad, r.browser]);
+    const kop = ["Tijd", "Type", "E-mail", "Pagina", "IP-adres", "Land", "Provincie/regio", "Stad", "Postcode", "Breedtegraad", "Lengtegraad", "Browser"];
+    const rijen = zichtbaar.map((r) => [datum(r.tijd), TYPE_LABEL[r.type].tekst, r.email, r.pagina || "", r.ip, r.land, r.regio || "", r.stad, r.postcode || "", r.lat || "", r.lon || "", r.browser]);
     const csv = [kop, ...rijen].map((rij) => rij.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(";")).join("\n");
     const url = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" }));
     const a = document.createElement("a");
@@ -187,7 +201,7 @@ export default function LogboekPage() {
           <input
             value={zoek}
             onChange={(e) => setZoek(e.target.value)}
-            placeholder="Zoek op e-mail, pagina, IP of stad"
+            placeholder="Zoek op e-mail, pagina, IP, stad of postcode"
             className="ml-auto px-4 py-2 rounded-full text-xs outline-none w-64 max-w-full bg-white"
             style={{ border: "1px solid var(--color-linen-300)" }}
           />
@@ -218,7 +232,20 @@ export default function LogboekPage() {
                   <td className="px-5 py-3">{r.email || <span style={{ color: "var(--color-taupe-400)" }}>Onbekend</span>}</td>
                   <td className="px-5 py-3 whitespace-nowrap" title={r.pagina}>{paginaNaam(r.pagina)}</td>
                   <td className="px-5 py-3 whitespace-nowrap font-mono text-xs">{r.ip}</td>
-                  <td className="px-5 py-3 whitespace-nowrap">{[r.stad, r.land].filter(Boolean).join(", ") || "Onbekend"}</td>
+                  <td className="px-5 py-3 whitespace-nowrap">
+                    {locatie(r) || "Onbekend"}
+                    {r.lat && r.lon && (
+                      <a
+                        href={`https://www.google.com/maps?q=${r.lat},${r.lon}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="ml-2 text-xs underline underline-offset-2"
+                        style={{ color: "var(--color-taupe-500)" }}
+                      >
+                        kaart
+                      </a>
+                    )}
+                  </td>
                   <td className="px-5 py-3 whitespace-nowrap" title={r.browser}>{apparaat(r.browser)}</td>
                 </tr>
               ))}

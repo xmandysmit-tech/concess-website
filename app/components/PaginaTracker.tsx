@@ -8,10 +8,13 @@ export default function PaginaTracker() {
 
   useEffect(() => {
     if (!pathname || pathname === "/toegang" || pathname === "/logboek") return;
-    const data = JSON.stringify({ pagina: pathname });
-    if (!navigator.sendBeacon?.("/api/toegang/bekeken", new Blob([data], { type: "application/json" }))) {
-      fetch("/api/toegang/bekeken", { method: "POST", body: data, headers: { "Content-Type": "application/json" }, keepalive: true }).catch(() => {});
-    }
+    fetch("/api/toegang/bekeken", {
+      method: "POST",
+      body: JSON.stringify({ pagina: pathname }),
+      headers: { "Content-Type": "text/plain" },
+      credentials: "same-origin",
+      keepalive: true,
+    }).catch(() => {});
   }, [pathname]);
 
   return null;

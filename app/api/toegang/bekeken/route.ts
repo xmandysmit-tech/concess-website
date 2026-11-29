@@ -9,7 +9,7 @@ export async function POST(req: NextRequest) {
   // Grens tegen volspammen van het logboek
   if ((await tel(`toegang:bekeken:${email}`, 3600)) > 300) return new NextResponse(null, { status: 204 });
 
-  const body = await req.json().catch(() => ({}));
+  const body = await req.text().then((t) => JSON.parse(t)).catch(() => ({}));
   await schrijfLog("bekeken", email, req.headers, veiligePad(body.pagina));
   return new NextResponse(null, { status: 204 });
 }
