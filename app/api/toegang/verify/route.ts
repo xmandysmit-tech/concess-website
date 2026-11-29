@@ -1,0 +1,43 @@
+import { NextRequest, NextResponse } from "next/server";
+import { PAS_COOKIE, gelijk, haal, hashCode, maakToken, schrijfLog, wis, zet } from "../../../lib/toegang";
+
+const MAX_POGINGEN = 5;
+
+export async function POST(req: NextRequest) {
+  const body = await req.json().catch(() => ({}));
+  const email = String(body.email || "").trim().toLowerCase();
+  const code = String(body.code || "").replace(/\D/g, "");
+
+  const sleutel = `toegang:code:${email}`;
+  const opgeslagen = await haal(sleutel);
+  if (!email || !opgeslagen) {
+    return NextResponse.json({ error: "Code verlopen. Vraag een nieuwe aan." }, { status: 400 });
+  }
+
+  const data = JSON.parse(opgeslagen) as { hash: string; pogingen: number };
+
+  if (code.length !== 6 || !gelijk(hashCode(email, code), data.hash)) {
+    data.pogingen += 1;
+    await schrijfLog("foute_code", email, req.headers);
+    if (data.pogingen >= MAX_POGINGEN) {
+      await wis(sleutel);
+      return NextResponse.json({ error: "Te vaak fout. Vraag een nieuwe code aan." }, { status: 400 });
+    }
+    await zet(sleutel, JSON.stringify(data), 600);
+    return NextResponse.json({ error: "Onjuiste code." }, { status: 400 });
+  }
+
+  await wis(sleutel);
+  await schrijfLog("ingelogd", email, req.headers);
+
+  // Eenmalige pas: 1 minuut geldig, wordt bij de eerstvolgende paginalading verbruikt
+  const res = NextResponse.json({ ok: true });
+  res.cookies.set(PAS_COOKIE, maakToken(email, 60), {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/",
+    maxAge: 60,
+  });
+  return res;
+}

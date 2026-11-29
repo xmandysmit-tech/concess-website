@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
 
 const services = [
   {
@@ -65,9 +66,9 @@ export default function Studio() {
               Wat wij bij<br /><span className="italic">Concess Studio</span> doen
             </h2>
           </div>
-          <a href="/studio" className="hidden md:flex items-center gap-2 text-xs tracking-wider uppercase text-dark-700 hover:text-dark-900 transition-colors">
+          <Link href="/studio" className="hidden md:flex items-center gap-2 text-xs tracking-wider uppercase text-dark-700 hover:text-dark-900 transition-colors">
             Bekijk alles <span className="text-base">→</span>
-          </a>
+          </Link>
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5">

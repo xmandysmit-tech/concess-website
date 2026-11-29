@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
+import Link from "next/link";
 import CTAFooter from "../components/CTAFooter";
 import { creators, partnershipCases } from "../data/content";
 
@@ -167,9 +168,9 @@ export default function CreatorsPage() {
             <div className="py-10 max-w-7xl mx-auto px-6 md:px-12">
               <div className="flex items-center justify-between mb-8">
                 <span className="text-[10px] tracking-widest uppercase text-taupe-500">Recente partnerships</span>
-                <a href="/partnerships" className="text-[10px] tracking-widest uppercase text-dark-700 hover:text-dark-900 transition-colors">
+                <Link href="/partnerships" className="text-[10px] tracking-widest uppercase text-dark-700 hover:text-dark-900 transition-colors">
                   Bekijk alle partnerships →
-                </a>
+                </Link>
               </div>
               {(() => {
                 const cases = partnershipCases.filter((p) => p.creator === c.name);
@@ -201,7 +202,7 @@ export default function CreatorsPage() {
                     </div>
                   );
                   return w.slug
-                    ? <a key={i} href={`/partnerships/${w.slug}`} className="group snap-start" style={cardStyle}>{inner}</a>
+                    ? <Link key={i} href={`/partnerships/${w.slug}`} className="group snap-start" style={cardStyle}>{inner}</Link>
                     : <div key={i} className="snap-start" style={cardStyle}>{inner}</div>;
                 })}
               </div>

@@ -21,6 +21,8 @@ export default function Navbar() {
     setMenuOpen(false);
   }, [pathname]);
 
+  if (pathname === "/toegang" || pathname === "/logboek") return null;
+
   const dark = isMobile || scrolled || !isHomepage || menuOpen;
 
   const navItems = ["Home", "Creators", "Partnerships", "Studio", "Over ons"];
