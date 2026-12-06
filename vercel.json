@@ -3,11 +3,19 @@
   "builds": [
     { "src": "index.html", "use": "@vercel/static" },
     { "src": "bg-creators.jpg", "use": "@vercel/static" },
-    { "src": "bg-studio.jpg", "use": "@vercel/static" }
+    { "src": "bg-studio.jpg", "use": "@vercel/static" },
+    { "src": "partnerships/**", "use": "@vercel/static" },
+    { "src": "vids/**", "use": "@vercel/static" },
+    { "src": "fotografie/**", "use": "@vercel/static" },
+    { "src": "events/**", "use": "@vercel/static" }
   ],
   "routes": [
     { "src": "/bg-creators.jpg", "dest": "/bg-creators.jpg" },
     { "src": "/bg-studio.jpg", "dest": "/bg-studio.jpg" },
+    { "src": "/partnerships/(.*)", "dest": "/partnerships/$1" },
+    { "src": "/vids/(.*)", "dest": "/vids/$1" },
+    { "src": "/fotografie/(.*)", "dest": "/fotografie/$1" },
+    { "src": "/events/(.*)", "dest": "/events/$1" },
     { "src": "/(.*)", "dest": "/index.html" }
   ]
 }
