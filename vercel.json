@@ -1,4 +1,13 @@
 {
-  "framework": null,
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "version": 2,
+  "builds": [
+    { "src": "index.html", "use": "@vercel/static" },
+    { "src": "bg-creators.jpg", "use": "@vercel/static" },
+    { "src": "bg-studio.jpg", "use": "@vercel/static" }
+  ],
+  "routes": [
+    { "src": "/bg-creators.jpg", "dest": "/bg-creators.jpg" },
+    { "src": "/bg-studio.jpg", "dest": "/bg-studio.jpg" },
+    { "src": "/(.*)", "dest": "/index.html" }
+  ]
 }
