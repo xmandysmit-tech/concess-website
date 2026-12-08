@@ -206,7 +206,7 @@
   .st-foto-tiles{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:160px;gap:8px;overflow:hidden;}
   .ft{border-radius:12px;overflow:hidden;background:var(--border) center/cover no-repeat;opacity:0;transform:translateX(40px);transition:opacity .6s,transform .6s cubic-bezier(.22,1,.36,1);}
   .ft.visible{opacity:1;transform:translateX(0);}
-  @media(max-width:860px){.st-fotosec{padding:40px 20px 56px;}.st-foto-inner{grid-template-columns:1fr;}.st-foto-wrap{padding:0 0 32px!important;}.st-foto-tiles{grid-template-columns:repeat(2,1fr)!important;grid-auto-rows:160px!important;}.st-foto-tiles .ft{grid-column:auto!important;grid-row:auto!important;}}
+  @media(max-width:860px){.st-fotosec{padding:40px 20px 56px;}.st-foto-inner{grid-template-columns:1fr;}.st-foto-wrap{padding:0 0 32px!important;}.st-foto-tiles{grid-template-columns:repeat(2,1fr)!important;grid-auto-rows:150px!important;}.st-foto-tiles .ft{grid-column:auto!important;grid-row:auto!important;}#ft9{grid-row:span 2!important;}}
 
   /* ROW 2: VIDEO + GRAPHIC DESIGN 50/50 */
   .st-row2{display:flex;flex-direction:column;}
@@ -1086,7 +1086,7 @@
         <p class="st-cat-body">Wij bouwen podcasts die mensen blijven luisteren. Wij hebben al vele succesvolle podcasts mogen maken binnen ons productiehuis. Zowel de formaontwikkeling als de productie als de marketing, social media, grafisch design en fotografie, wij regelen alles van A tot Z. Voor platformen zoals Spotify, Podimo of YouTube, met en zonder beeld.</p>
       </div>
       <div class="st-spoti-wrap">
-        <div class="soc-pop-wrap" style="width:100%"><div class="soc-pop tl d1"><span style="font-size:1rem;line-height:1">&#127897;&#65039;</span>Podcasts</div><div class="soc-pop tr d2" style="top:80px"><span style="font-size:1rem;line-height:1">&#127911;</span>Audio &amp; Productie</div><div class="st-spoti-stage" id="spoti-stage"><!-- Cards rendered by JS --></div></div>
+        <div class="soc-pop-wrap" style="width:100%"><div class="soc-pop tl d1"><span style="font-size:1rem;line-height:1">&#127897;&#65039;</span>Podcasts</div><div class="soc-pop tr d2" style="top:80px" id="pod-pop2"><span style="font-size:1rem;line-height:1">&#127911;</span>Audio &amp; Productie</div><style>@media(max-width:860px){#pod-pop2{top:auto!important;bottom:16px!important;right:16px!important;}}</style><div class="st-spoti-stage" id="spoti-stage"><!-- Cards rendered by JS --></div></div>
         <div class="st-spoti-bottom">
           <div class="st-spoti-bar-wrap">
             <div class="st-spoti-bar"><div class="st-spoti-fill" id="spoti-fill" style="width:30%"></div></div>
@@ -1121,8 +1121,8 @@
     <!-- GRAPHIC DESIGN (split) -->
     <div class="st-gd-split">
       <div class="st-gd-visual">
-        <div class="soc-pop tl d1" style="z-index:10;position:absolute"><span style="font-size:1rem;line-height:1">&#127912;</span>Graphic Design</div>
-        <div class="soc-pop tr d2" style="z-index:10;position:absolute;top:80px"><span style="font-size:1rem;line-height:1">&#9999;&#65039;</span>Branding</div>
+        <div class="soc-pop tl d2" style="z-index:10;position:absolute;bottom:16px;top:auto;left:auto;right:16px"><span style="font-size:1rem;line-height:1">&#9999;&#65039;</span>Branding</div>
+        <div class="soc-pop tr d1" style="z-index:10;position:absolute;bottom:-18px;top:auto;left:16px;right:auto"><span style="font-size:1rem;line-height:1">&#127912;</span>Graphic Design</div>
         <div style="padding:32px 6px 32px 24px;height:100%;display:flex;flex-direction:column;justify-content:center;">
           <div id="gd-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-content:center;padding:32px 28px;"></div>
         </div>
@@ -1261,8 +1261,9 @@
       <p class="st-prod-sub">Content shoots, portretfotografie en productfotografie voor merken en creators.</p>
     </div>
     <div class="st-foto-wrap" style="position:relative;padding:0 56px 40px;">
-        <div class="soc-pop d1" style="position:absolute;left:72px;top:16px;z-index:10;transform:rotate(-2deg)"><span style="font-size:1rem;line-height:1">📷</span>Fotografie</div>
-        <div class="soc-pop d2" style="position:absolute;right:120px;top:160px;z-index:10;transform:rotate(1.5deg)"><span style="font-size:1rem;line-height:1">🎞️</span>Content Shoots</div>
+        <div class="soc-pop d1" style="position:absolute;left:72px;top:16px;z-index:10;transform:rotate(-2deg)" id="ft-pop1"><span style="font-size:1rem;line-height:1">📷</span>Fotografie</div>
+        <div class="soc-pop d2" style="position:absolute;right:120px;top:160px;z-index:10;transform:rotate(1.5deg)" id="ft-pop2"><span style="font-size:1rem;line-height:1">🎞️</span>Content Shoots</div>
+        <style>@media(max-width:860px){#ft-pop1{left:8px!important;top:auto!important;bottom:12px!important;}#ft-pop2{right:8px!important;top:auto!important;bottom:calc(50% + 12px)!important;}}</style>
       <div class="st-foto-tiles" id="foto-tiles">
         <div class="ft" id="ft0"></div>
         <div class="ft" id="ft1"></div>
@@ -2313,7 +2314,7 @@ function selectSvc(idx){
   // ── FOTOGRAFIE TILE SLIDE-IN ─────────────────────────────────────────────
   // [filepath, gridColumn, gridRow, backgroundPosition (optional)]
   var fotoLayout = [
-    ['fotografie/img-9379_orig.jpg','1','1 / span 2'],
+    ['fotografie/img-9379_orig.jpg','1','1 / span 2','center 25%'],
     ['fotografie/img-5019_orig-1.jpg','2 / span 3','1','center 35%'],
     ['fotografie/f835216f-de4d-4ff7-b49d-b35a4d9c1a3b-3.jpg','5','1','center 35%'],
     ['fotografie/img-8216_orig.jpg','6','1','center 35%'],
