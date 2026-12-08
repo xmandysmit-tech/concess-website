@@ -286,7 +286,7 @@
   .st-gd-card{border-radius:8px;aspect-ratio:3/4;background:var(--border) center/cover no-repeat;}
   @keyframes gdLeft{from{transform:translateX(0)}to{transform:translateX(-50%)}}
   @keyframes gdRight{from{transform:translateX(-50%)}to{transform:translateX(0)}}
-  .st-gd-split{display:grid;grid-template-columns:2fr 1.5fr;border-bottom:1px solid var(--border);min-height:480px;}
+  .st-gd-split{display:grid;grid-template-columns:2fr 1.5fr;border-bottom:1px solid var(--border);min-height:360px;}
   .st-gd-visual{position:relative;overflow:hidden;background:var(--fg);}
   .st-gd-mosaic2{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:32px 6px 32px 40px;height:100%;}
   .st-gd-mosaic2 .st-gd-tile{border-radius:8px;aspect-ratio:unset;height:100%;min-height:120px;}
@@ -1150,7 +1150,7 @@
     </div>
     <div class="st-ev-accordion" id="evAccordion">
 <div class="st-ev-item active" data-idx="0">
-        <video class="st-ev-video" id="sev4v" autoplay muted loop playsinline></video>
+        <video class="st-ev-video" id="sev4v" autoplay muted loop playsinline preload="auto"></video>
         <img class="st-ev-logo" id="sev4logo" src="" alt="Beyond Miles">
         <div class="st-ev-slim">Beyond Miles by KP Active</div>
         <div class="st-ev-info"><div class="st-ev-cat">Event &middot; KP Active</div><div class="st-ev-name">Beyond Miles by KP Active</div><div class="st-ev-year">2025 &amp; 2026</div><div class="st-ev-desc">Voor Beyond Miles ondersteunden we het team van KP Active bij de organisatie van dit sportieve evenement voor het goede doel. Daarnaast verzorgden we de coördinatie en afstemming met de betrokken partners.</div></div>
@@ -1161,12 +1161,12 @@
         <div class="st-ev-info"><div class="st-ev-cat">Event &middot; Asmodee</div><div class="st-ev-name">Pokémon - Mega Evolution release x Asmodee</div><div class="st-ev-year">2025</div><div class="st-ev-desc">In samenwerking met Asmodee verzorgden we de influencer marketing, uitnodigingen en bijbehorende content rondom het exclusieve release-event van Pokémon Mega Evolution.</div></div>
       </div>
 <div class="st-ev-item" data-idx="2">
-        <video class="st-ev-video" id="sev7v" autoplay muted loop playsinline></video>
+        <video class="st-ev-video" id="sev7v" autoplay muted loop playsinline preload="auto"></video>
         <div class="st-ev-slim">Enchanted Forest Party</div>
         <div class="st-ev-info"><div class="st-ev-cat">Feest &middot; Enzo &amp; Myron</div><div class="st-ev-name">Enchanted Forest Party</div><div class="st-ev-year">2025</div><div class="st-ev-desc">Samen met Enzo &amp; Myron verzorgden we het complete evenement van A tot Z. Van de creatieve uitwerking en planning tot de aankleding, organisatie en coördinatie op de dag zelf.</div></div>
       </div>
 <div class="st-ev-item" data-idx="3">
-        <video class="st-ev-video" id="sev6v" autoplay muted loop playsinline></video>
+        <video class="st-ev-video" id="sev6v" autoplay muted loop playsinline preload="auto"></video>
         <div class="st-ev-slim">Blue Galaxy Party</div>
         <div class="st-ev-info"><div class="st-ev-cat">Feest &middot; Enzo &amp; Myron</div><div class="st-ev-name">Blue Galaxy Party</div><div class="st-ev-year">2024</div><div class="st-ev-desc">Samen met Enzo &amp; Myron verzorgden we het complete evenement van A tot Z. Van de creatieve uitwerking en planning tot de aankleding, organisatie en uitvoering.</div></div>
       </div>
@@ -1834,6 +1834,10 @@ function handleContactSubmit(e) {
     if (!skipSave) { try { localStorage.setItem('cncs_page', id); } catch(e){} }
     setTimeout(setupIO, 50);
     if (id === 'studio') setTimeout(function(){ if(typeof animateFotoTiles==='function') animateFotoTiles(); }, 300);
+    // Restart autoplay videos when page becomes visible
+    setTimeout(function(){
+      if(pg) pg.querySelectorAll('video[autoplay]').forEach(function(v){ if(v.paused && v.src) v.play().catch(function(){}); });
+    }, 100);
   }
   // Restore page from localStorage on load
   (function() {
@@ -1944,9 +1948,19 @@ function loadMorePartnerships() {
       var wrap = document.getElementById('p-loadmore-wrap');
       if(wrap) wrap.style.display = 'none';
     }
-    // re-trigger images for newly visible tiles
+    // set src for newly revealed tiles; for already-loaded videos just play()
     var ptEls = document.querySelectorAll('#p-grid .p-cc-bg[data-key], #p-grid .p-cc-vid[data-key]');
-    ptEls.forEach(function(el){var key=el.getAttribute('data-key');if(!imgs[key])return;if(el.tagName==='VIDEO'){el.src=imgs[key];}else{el.style.backgroundImage='url('+imgs[key]+')';}});
+    ptEls.forEach(function(el){
+      var key=el.getAttribute('data-key');
+      var src=pFiles[key]||(imgs[key]||'');
+      if(!src) return;
+      if(el.tagName==='VIDEO'){
+        if(!el.src||el.src===''){el.src=src;}
+        else if(el.paused){el.play().catch(function(){});}
+      } else {
+        if(!el.style.backgroundImage) el.style.backgroundImage='url('+src+')';
+      }
+    });
   }, 500);
 }
 
@@ -2273,16 +2287,17 @@ function selectSvc(idx){
   // ── FOTOGRAFIE TILE SLIDE-IN ─────────────────────────────────────────────
   // [filepath, gridColumn, gridRow]
   var fotoLayout = [
-    ['fotografie/QC_ERA_11-1920x2880-1-scaled.jpg','1','1 / span 2'],
+    ['fotografie/img-9379_orig.jpg','1','1 / span 2'],
     ['fotografie/img-5019_orig-1.jpg','2 / span 3','1'],
-    ['fotografie/img-0705.jpg','5','1'],
+    ['fotografie/f835216f-de4d-4ff7-b49d-b35a4d9c1a3b-3.jpg','5','1'],
     ['fotografie/img-8216_orig.jpg','6','1'],
-    ['fotografie/img-0702-2.jpg','2','2'],
-    ['fotografie/img-4327_orig.jpg','3 / span 3','2'],
-    ['fotografie/img-1046-3_orig.jpg','6','2 / span 2'],
+    ['fotografie/IMG_6633-kopie.png','2','2'],
+    ['fotografie/fb55d53c-7c86-4930-a00d-3cf15b39f2c4-2_orig.jpg','3 / span 3','2'],
+    ['fotografie/img-10501-2_orig.jpg','6','2 / span 2'],
     ['fotografie/img-2411_orig.jpg','1','3'],
     ['fotografie/img-2557_2_orig.jpg','2','3'],
-    ['fotografie/img-0857_2.jpg','3 / span 3','3'],
+    ['fotografie/1dd607db-f3e9-45c0-b681-fe8f7579be42-2_orig.jpg','3 / span 2','3'],
+    ['fotografie/img-0707_orig.jpg','5 / span 2','3'],
   ];
 
   function buildFotoTiles(){
