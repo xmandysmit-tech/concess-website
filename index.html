@@ -1347,8 +1347,8 @@
             </div>
           </div>
           <div>
-            <label class="ct-lbl">Onderwerp</label>
-            <select class="ct-input" id="ct-onderwerp">
+            <label class="ct-lbl">Onderwerp <span style="color:var(--fg)">*</span></label>
+            <select class="ct-input" id="ct-onderwerp" required>
               <option value="">Selecteer onderwerp</option>
               <option>Samenwerking</option>
               <option>Creator management</option>
@@ -1358,21 +1358,22 @@
             </select>
           </div>
           <div>
-            <label class="ct-lbl">Bericht</label>
+            <label class="ct-lbl">Bericht <span style="color:var(--fg)">*</span></label>
             <textarea class="ct-input" id="ct-bericht" rows="5" placeholder="Vertel ons meer..." required style="resize:vertical;"></textarea>
           </div>
-          <div style="border:1.5px solid var(--border);border-radius:10px;padding:14px 16px;display:flex;align-items:center;gap:12px;background:var(--card);cursor:pointer;user-select:none;" onclick="this.querySelector('.ct-cb-box').classList.toggle('checked');this.querySelector('input').checked=!this.querySelector('input').checked;">
+          <div style="border:1.5px solid var(--border);border-radius:10px;padding:14px 16px;display:flex;align-items:center;gap:12px;background:var(--card);cursor:pointer;user-select:none;" onclick="this.querySelector('.ct-cb-box').classList.toggle('checked');this.querySelector('input').checked=!this.querySelector('input').checked;ctCheckReady();">
             <input type="checkbox" id="ct-robot" name="ct-robot" style="display:none;">
             <div class="ct-cb-box" style="width:22px;height:22px;border:2px solid var(--border);border-radius:5px;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:background .15s,border-color .15s;"></div>
             <style>.ct-cb-box.checked{background:var(--fg)!important;border-color:var(--fg)!important;}.ct-cb-box.checked::after{content:'✓';font-size:.75rem;color:var(--bg);font-weight:700;}</style>
-            <span style="font-size:.72rem;color:var(--muted);">Ik ben geen robot</span>
+            <span style="font-size:.72rem;color:var(--muted);">Ik ben geen robot <span style="color:var(--fg)">*</span></span>
             <div style="margin-left:auto;display:flex;flex-direction:column;align-items:center;gap:2px;">
               <div style="width:32px;height:32px;background:var(--fg);border-radius:6px;opacity:.08;"></div>
               <span style="font-size:.48rem;color:var(--muted);letter-spacing:.04em;">Cloudflare</span>
             </div>
           </div>
-          <button type="submit" class="ct-btn">Verstuur bericht &rarr;</button>
-          <div id="ct-success" hidden style="background:#f0fdf4;border:1.5px solid #86efac;border-radius:10px;padding:14px 18px;font-size:.8rem;color:#166534;font-weight:600;">Bericht verstuurd! We nemen snel contact op.</div>
+          <button type="submit" id="ct-submit" class="ct-btn" style="opacity:.35;pointer-events:none;transition:opacity .2s;">Verstuur bericht →</button>
+          <div id="ct-error" hidden style="font-size:.75rem;color:#c53030;font-weight:600;text-align:center;">Vul alle verplichte velden in.</div>
+          <div id="ct-success" hidden style="font-size:.88rem;font-weight:700;text-align:center;padding:16px 0;">Bericht verstuurd.</div>
         </div>
       </form>
     </div>
@@ -1425,18 +1426,35 @@
 </div><!-- /main-scroll -->
 
 <script>
+function ctCheckReady() {
+  var naam = (document.getElementById('ct-naam')||{}).value||'';
+  var email = (document.getElementById('ct-email')||{}).value||'';
+  var onderwerp = (document.getElementById('ct-onderwerp')||{}).value||'';
+  var bericht = (document.getElementById('ct-bericht')||{}).value||'';
+  var robot = document.getElementById('ct-robot') && document.getElementById('ct-robot').checked;
+  var ready = naam.trim() && email.trim() && onderwerp && bericht.trim() && robot;
+  var btn = document.getElementById('ct-submit');
+  if (btn) { btn.style.opacity = ready ? '1' : '.35'; btn.style.pointerEvents = ready ? 'auto' : 'none'; }
+}
+document.addEventListener('DOMContentLoaded', function(){
+  ['ct-naam','ct-email','ct-onderwerp','ct-bericht'].forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) el.addEventListener('input', ctCheckReady);
+  });
+});
 function handleContactSubmit(e) {
   e.preventDefault();
   var naam = document.getElementById('ct-naam').value.trim();
   var email = document.getElementById('ct-email').value.trim();
+  var onderwerp = document.getElementById('ct-onderwerp').value;
   var bericht = document.getElementById('ct-bericht').value.trim();
   var robot = document.getElementById('ct-robot').checked;
-  if (!naam || !email || !bericht) return;
-  if (!robot) {
-    var cb = document.querySelector('.ct-cb-box');
-    if (cb) { cb.style.borderColor = '#e53e3e'; setTimeout(function(){ cb.style.borderColor = ''; }, 1500); }
+  var err = document.getElementById('ct-error');
+  if (!naam || !email || !onderwerp || !bericht || !robot) {
+    if (err) err.hidden = false;
     return;
   }
+  if (err) err.hidden = true;
   document.getElementById('ct-success').hidden = false;
   document.getElementById('contact-form').style.opacity = '.4';
   document.getElementById('contact-form').style.pointerEvents = 'none';
