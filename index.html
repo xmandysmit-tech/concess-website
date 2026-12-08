@@ -1859,6 +1859,7 @@ function handleContactSubmit(e) {
     const nav = document.getElementById('nav-' + id);
     if (nav) nav.classList.add('active');
     if (!skipSave) {
+      try { history.replaceState(null, '', '/' + (id === 'home' ? '' : id)); } catch(e){}
       try { localStorage.setItem('cncs_page', id); } catch(e){}
     }
     setTimeout(setupIO, 50);
@@ -1871,9 +1872,9 @@ function handleContactSubmit(e) {
   (function() {
     try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch(e){}
     var valid = ['home','creators','partnerships','studio','contact'];
-    var hash = location.hash.replace('#','');
+    var path = location.pathname.replace('/','').split('/')[0];
     var saved; try { saved = localStorage.getItem('cncs_page'); } catch(e){}
-    var page = valid.indexOf(hash) !== -1 ? hash : (valid.indexOf(saved) !== -1 ? saved : 'home');
+    var page = valid.indexOf(path) !== -1 ? path : (valid.indexOf(saved) !== -1 ? saved : 'home');
     showPage(page, true);
   })();
 
