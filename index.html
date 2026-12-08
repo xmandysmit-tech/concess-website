@@ -1726,7 +1726,7 @@ function handleContactSubmit(e) {
     },
     {
       heroKey: 'myron_banner_new', navKey: 'myron_koops',
-      stats: [['YouTube','142K','https://www.youtube.com/@MyronKoops'],['Instagram','591K','https://www.instagram.com/myronkoops/'],['TikTok','1M','https://www.tiktok.com/@myronkoops'],['Snapchat','427K','https://www.snapchat.com/add/myronkoops']],
+      stats: [['YouTube','142K','https://www.youtube.com/channel/UCKXTb8CkxQhJbPOAG-CtRfQ'],['Instagram','591K','https://www.instagram.com/myronkoops/'],['TikTok','1M','https://www.tiktok.com/@myronkoops'],['Snapchat','427K','https://www.snapchat.com/add/myronkoops']],
       projects: [
         {img:'cp2_robijn',   chip:'2022', name:'Robijn',          desc:''},
         {img:'cp2_snuggs',   chip:'2023', name:'Snuggs',          desc:''},
@@ -1859,7 +1859,11 @@ function handleContactSubmit(e) {
     const nav = document.getElementById('nav-' + id);
     if (nav) nav.classList.add('active');
     if (!skipSave) {
-      try { history.replaceState(null, '', '/' + (id === 'home' ? '' : id)); } catch(e){}
+      var newPath = '/' + (id === 'home' ? '' : id);
+      try {
+        if (location.pathname !== newPath) history.pushState({page: id}, '', newPath);
+        else history.replaceState({page: id}, '', newPath);
+      } catch(e){}
       try { localStorage.setItem('cncs_page', id); } catch(e){}
     }
     setTimeout(setupIO, 50);
@@ -1868,14 +1872,24 @@ function handleContactSubmit(e) {
       if(pg) pg.querySelectorAll('video[autoplay]').forEach(function(v){ if(v.paused && v.src) v.play().catch(function(){}); });
     }, 100);
   }
-  // Restore page from hash or localStorage on load
+  // Restore page from path or localStorage on load
   (function() {
     try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch(e){}
     var valid = ['home','creators','partnerships','studio','contact'];
-    var path = location.pathname.replace('/','').split('/')[0];
-    var saved; try { saved = localStorage.getItem('cncs_page'); } catch(e){}
-    var page = valid.indexOf(path) !== -1 ? path : (valid.indexOf(saved) !== -1 ? saved : 'home');
+    function pageFromPath() {
+      var p = location.pathname.replace(/^\//, '').split('/')[0];
+      return valid.indexOf(p) !== -1 ? p : null;
+    }
+    var page = pageFromPath();
+    if (!page) { var s; try { s = localStorage.getItem('cncs_page'); } catch(e){} page = valid.indexOf(s) !== -1 ? s : 'home'; }
+    // Set initial history state so popstate fires correctly on back
+    try { history.replaceState({page: page}, '', location.pathname); } catch(e){}
     showPage(page, true);
+    // Back/forward button support
+    window.addEventListener('popstate', function(e) {
+      var pg = (e.state && e.state.page) ? e.state.page : (pageFromPath() || 'home');
+      showPage(pg, true);
+    });
   })();
 
   let observer;
