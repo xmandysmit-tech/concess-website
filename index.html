@@ -283,14 +283,14 @@
   .st-gd-row.r1{animation:gdLeft 28s linear infinite;}
   .st-gd-row.r2{animation:gdRight 32s linear infinite;}
   .st-gd-row:hover{animation-play-state:paused;}
-  .st-gd-card{border-radius:8px;aspect-ratio:3/4;background:var(--border) center/cover no-repeat;}
+  .st-gd-card{border-radius:8px;aspect-ratio:1;background:var(--border) center/cover no-repeat;}
   @keyframes gdLeft{from{transform:translateX(0)}to{transform:translateX(-50%)}}
   @keyframes gdRight{from{transform:translateX(-50%)}to{transform:translateX(0)}}
   .st-gd-split{display:grid;grid-template-columns:3fr 1.5fr;border-bottom:1px solid var(--border);min-height:480px;}
   .st-gd-visual{position:relative;overflow:hidden;background:var(--fg);}
   .st-gd-mosaic2{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:32px 6px 32px 40px;height:100%;}
   .st-gd-mosaic2 .st-gd-tile{border-radius:8px;aspect-ratio:unset;height:100%;min-height:120px;}
-  .st-gd-text{padding:48px 40px 48px 36px;display:flex;flex-direction:column;justify-content:center;}
+  .st-gd-text{padding:60px 48px 60px 44px;display:flex;flex-direction:column;justify-content:center;}
   .st-gd-title{font-size:clamp(2rem,3.4vw,3.6rem);font-weight:900;letter-spacing:-.04em;line-height:1.0;margin:0 0 16px;}
   .st-gd-body{font-size:.88rem;line-height:1.8;opacity:.6;max-width:300px;}
   @media(max-width:860px){.st-gd-split{grid-template-columns:1fr;}.st-gd-visual{min-height:260px;}.st-gd-text{padding:36px 20px;}}
@@ -1124,7 +1124,7 @@
         <div class="soc-pop tl d1" style="z-index:10;position:absolute"><span style="font-size:1rem;line-height:1">&#127912;</span>Graphic Design</div>
         <div class="soc-pop tr d2" style="z-index:10;position:absolute;top:80px"><span style="font-size:1rem;line-height:1">&#9999;&#65039;</span>Branding</div>
         <div style="padding:32px 6px 32px 24px;height:100%;display:flex;flex-direction:column;justify-content:center;">
-          <div id="gd-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;"></div>
+          <div id="gd-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;align-content:start;max-width:320px;"></div>
         </div>
       </div>
       <div class="st-gd-text">
