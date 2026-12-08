@@ -1852,7 +1852,7 @@ function handleContactSubmit(e) {
       pg.classList.add('active'); pg.classList.remove('page-h');
       void pg.getBoundingClientRect();
       var sc = document.getElementById('main-scroll');
-      if (sc) sc.scrollTop = 0;
+      if (sc) { sc.scrollTop = 0; setTimeout(function(){ sc.scrollTop = 0; }, 50); }
       void pg.offsetWidth;
       pg.style.animation = '';
     }
@@ -1865,6 +1865,7 @@ function handleContactSubmit(e) {
         else history.replaceState({page: id}, '', newPath);
       } catch(e){}
       try { localStorage.setItem('cncs_page', id); } catch(e){}
+      try { sessionStorage.setItem('cncs_page', id); } catch(e){}
     }
     setTimeout(setupIO, 50);
     if (id === 'studio') setTimeout(function(){ if(typeof animateFotoTiles==='function') animateFotoTiles(); }, 300);
@@ -1881,9 +1882,15 @@ function handleContactSubmit(e) {
       return valid.indexOf(p) !== -1 ? p : null;
     }
     var page = pageFromPath();
-    if (!page) { var s; try { s = localStorage.getItem('cncs_page'); } catch(e){} page = valid.indexOf(s) !== -1 ? s : 'home'; }
+    if (!page) {
+      var s;
+      try { s = sessionStorage.getItem('cncs_page'); } catch(e){}
+      if (!s) try { s = localStorage.getItem('cncs_page'); } catch(e){}
+      page = valid.indexOf(s) !== -1 ? s : 'home';
+    }
     // Set initial history state so popstate fires correctly on back
-    try { history.replaceState({page: page}, '', location.pathname); } catch(e){}
+    var initPath = '/' + (page === 'home' ? '' : page);
+    try { history.replaceState({page: page}, '', initPath); } catch(e){}
     showPage(page, true);
     // Back/forward button support
     window.addEventListener('popstate', function(e) {
