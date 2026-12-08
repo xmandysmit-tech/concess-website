@@ -1467,13 +1467,37 @@ function handleContactSubmit(e) {
   bg(document.getElementById('cc5'), 'cp2_womenshealth', gt);
   document.getElementById('cc5').style.backgroundPosition='center 5%';
   var cc6v = document.getElementById('cc6-vid'); if(cc6v && imgs['cp2_loreal_enzo']) cc6v.src=imgs['cp2_loreal_enzo'];
-  // partnerships tiles
+  // partnerships tiles — file paths direct, rest via img-data
+  var pFiles = {
+    'cp2_loreal_enzo':'vids/loreal-x-enzo.mp4','cp2_armani':'vids/armani-x-myron.mp4',
+    'cp2_minions':'vids/minions-x-enzo.jpg','cp2_stevemadden':'vids/stevemadden-x-myron.mp4',
+    'cp2_laroche_enzo':'vids/laroche-x-enzo.mp4','cp2_revolut_enzo':'vids/revolut-x-enzo.mp4',
+    'cp2_vinted_enzo':'vids/vinted-x-enzo.mp4','cp2_hellofresh':'vids/hellofresh-x-myron.jpg',
+    'cp2_402':'vids/402-x-enzo.jpg','cp2_vinted_myron':'vids/vinted-x-myron.jpg',
+    'cp2_laroche_myron':'vids/laroche-x-myron.mp4','cp2_parfumado_m':'vids/parfumado-x-myron.jpg',
+    'cp2_parfumado_enzo':'vids/parfumado-x-enzo.mp4','cp2_berg':'vids/berg.mp4',
+    'cp2_myjewellery':'vids/myjewellery-x-myron.mp4','cp2_loavies':'vids/loavies-x-myron.mp4',
+    'cp2_asmodee':'vids/asmodee-x-enzo.jpg','cp2_garmin':'vids/garmin-x-myron.mp4',
+    'cp2_shokz':'vids/shokz-x-kpactive.mp4','cp2_upfront':'vids/upfront-x-myron.jpg',
+    'cp2_bambu':'vids/bambu-x-enzo.mp4','cp2_cvblo':'vids/cvblo.mp4',
+    'cp2_squidgame':'vids/squidgame-x-enzo.jpg','cp2_postnl':'vids/postnl.mp4',
+    'cp2_karate':'vids/karate.mp4','cp2_jeremy_pokemon':'vids/jeremy-pokemon.mp4',
+    'cp2_aldi':'vids/aldi-x-enzo.mp4','cp2_vitakruid':'vids/vitakruid-x-myron.jpg',
+    'cp2_womenshealth':'vids/womenshealth-x-myron.jpg',
+    'cp2_blotevoetenpad':'vids/blotevoetenpad-x-bennies.jpg',
+    'cp2_qucee_pokemon':'vids/qucee-pokemon.mp4','cp2_biotherm':'vids/biotherm-x-myron.mp4',
+    'cp2_sonic':'vids/sonic-3-x-enzo.jpg','cp2_kpn':'vids/kpn-x-enzo.jpg',
+    'cp2_pixel':'vids/pixel.mp4','cp2_airup_myron':'vids/airup-x-myron.mp4',
+    'cp2_logitech':'vids/logitech-x-enzo.mp4','cp2_garnier':'vids/garnier-x-myron.mp4',
+    'cp2_revolut_myron':'vids/revolut-x-enzo.mp4'
+  };
   var ptEls = document.querySelectorAll('#p-grid .p-cc-bg[data-key], #p-grid .p-cc-vid[data-key]');
   ptEls.forEach(function(el){
     var key=el.getAttribute('data-key');
-    if(!imgs[key]) return;
-    if(el.tagName==='VIDEO'){el.src=imgs[key];}
-    else{el.style.backgroundImage='url('+imgs[key]+')';}
+    var src=pFiles[key]||(imgs[key]||'');
+    if(!src) return;
+    if(el.tagName==='VIDEO'){el.src=src;}
+    else{el.style.backgroundImage='url('+src+')';}
   });
   // studio intro images
   bg(document.getElementById('stimg_a'), 'de_bennies_studio', gt);
@@ -2249,27 +2273,26 @@ function selectSvc(idx){
 
 
   // ── FOTOGRAFIE TILE SLIDE-IN ─────────────────────────────────────────────
-  // [key, gridColumn, gridRow]  — explicit placement in a 6-col grid, gestaggerd
+  // [filepath, gridColumn, gridRow]
   var fotoLayout = [
-    ['ft_a','1','1 / span 2'],    // tall portret, col 1, rijen 1-2
-    ['ft_d','2 / span 3','1'],    // STUK breed, cols 2-4, rij 1
-    ['ft_e','5','1'],
-    ['ft_f','6','1'],
-    ['ft_i','2','2'],
-    ['ft_g','3 / span 3','2'],    // meisje op bed breed, cols 3-5, rij 2
-    ['ft_l','6','2 / span 2'],    // tall portret, col 6, rijen 2-3
-    ['ft_j','1','3'],
-    ['ft_k','2','3'],
-    ['ft_h','3 / span 3','3'],    // jongen op bed breed, cols 3-5, rij 3
+    ['fotografie/QC_ERA_11-1920x2880-1-scaled.jpg','1','1 / span 2'],
+    ['fotografie/img-5019_orig-1.jpg','2 / span 3','1'],
+    ['fotografie/img-0705.jpg','5','1'],
+    ['fotografie/img-8216_orig.jpg','6','1'],
+    ['fotografie/img-0702-2.jpg','2','2'],
+    ['fotografie/img-4327_orig.jpg','3 / span 3','2'],
+    ['fotografie/img-1046-3_orig.jpg','6','2 / span 2'],
+    ['fotografie/img-2411_orig.jpg','1','3'],
+    ['fotografie/img-2557_2_orig.jpg','2','3'],
+    ['fotografie/img-0857_2.jpg','3 / span 3','3'],
   ];
 
   function buildFotoTiles(){
-    var imgs = JSON.parse(document.getElementById('img-data').textContent);
     fotoLayout.forEach(function(item,i){
-      var key=item[0], gc=item[1], gr=item[2];
+      var path=item[0], gc=item[1], gr=item[2];
       var el = document.getElementById('ft'+i);
       if(!el) return;
-      if(imgs[key]) el.style.backgroundImage = 'url('+imgs[key]+')';
+      el.style.backgroundImage = 'url('+path+')';
       el.style.gridColumn = gc;
       el.style.gridRow = gr;
     });
@@ -2396,7 +2419,7 @@ function selectSvc(idx){
 <script>(function(){
   var g='linear-gradient(to bottom,rgba(22,19,13,.05) 0%,rgba(22,19,13,.78) 100%)';
   var c=document.getElementById('bg-creators');
-  if(c){c.style.backgroundImage=g+',url(bg-creators.jpg)';c.style.backgroundPosition='center 32%';}var s=document.getElementById('bg-studio');if(s){s.style.backgroundImage=g+',url(bg-studio.jpg)';s.style.backgroundPosition='center 30%';}
+  if(c){c.style.backgroundImage=g+',url(bg-creators.jpg)';c.style.backgroundPosition='center 32%';}var s=document.getElementById('bg-studio');if(s){s.style.backgroundImage=g+',url(Website5.png)';s.style.backgroundPosition='center center';}
   function sp(){var gtw='linear-gradient(to top,rgba(8,5,2,.82) 0%,transparent 48%)';['sw2','stw2','sphone1'].forEach(function(id){var el=document.getElementById(id);if(el)el.style.backgroundImage=gtw+',url(bg-studio.jpg)';});}
   sp();setTimeout(sp,200);setTimeout(sp,800);
 })()</script>
