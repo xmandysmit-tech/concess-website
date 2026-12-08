@@ -1859,7 +1859,6 @@ function handleContactSubmit(e) {
     const nav = document.getElementById('nav-' + id);
     if (nav) nav.classList.add('active');
     if (!skipSave) {
-      try { history.replaceState(null, '', '#' + id); } catch(e){}
       try { localStorage.setItem('cncs_page', id); } catch(e){}
     }
     setTimeout(setupIO, 50);
