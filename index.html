@@ -1121,8 +1121,8 @@
     <!-- GRAPHIC DESIGN (split) -->
     <div class="st-gd-split">
       <div class="st-gd-visual">
-        <div class="soc-pop tl d2" style="z-index:10;position:absolute;top:30%;left:auto;right:16px"><span style="font-size:1rem;line-height:1">&#9999;&#65039;</span>Branding</div>
-        <div class="soc-pop tr d1" style="z-index:10;position:absolute;bottom:24px;top:auto;left:16px;right:auto"><span style="font-size:1rem;line-height:1">&#127912;</span>Graphic Design</div>
+        <div class="soc-pop tl d2" style="z-index:10;position:absolute;top:38%;left:auto;right:16px"><span style="font-size:1rem;line-height:1">&#9999;&#65039;</span>Branding</div>
+        <div class="soc-pop tr d1" style="z-index:10;position:absolute;bottom:36px;top:auto;left:16px;right:auto"><span style="font-size:1rem;line-height:1">&#127912;</span>Graphic Design</div>
         <div style="padding:32px 6px 32px 24px;height:100%;display:flex;flex-direction:column;justify-content:center;">
           <div id="gd-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-content:center;padding:32px 28px;"></div>
         </div>
@@ -1858,20 +1858,24 @@ function handleContactSubmit(e) {
     }
     const nav = document.getElementById('nav-' + id);
     if (nav) nav.classList.add('active');
-    if (!skipSave) { try { localStorage.setItem('cncs_page', id); } catch(e){} }
+    if (!skipSave) {
+      try { history.replaceState(null, '', '#' + id); } catch(e){}
+      try { localStorage.setItem('cncs_page', id); } catch(e){}
+    }
     setTimeout(setupIO, 50);
     if (id === 'studio') setTimeout(function(){ if(typeof animateFotoTiles==='function') animateFotoTiles(); }, 300);
-    // Restart autoplay videos when page becomes visible
     setTimeout(function(){
       if(pg) pg.querySelectorAll('video[autoplay]').forEach(function(v){ if(v.paused && v.src) v.play().catch(function(){}); });
     }, 100);
   }
-  // Restore page from localStorage on load
+  // Restore page from hash or localStorage on load
   (function() {
     try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch(e){}
     var valid = ['home','creators','partnerships','studio','contact'];
+    var hash = location.hash.replace('#','');
     var saved; try { saved = localStorage.getItem('cncs_page'); } catch(e){}
-    showPage(valid.indexOf(saved) !== -1 ? saved : 'home', true);
+    var page = valid.indexOf(hash) !== -1 ? hash : (valid.indexOf(saved) !== -1 ? saved : 'home');
+    showPage(page, true);
   })();
 
   let observer;
