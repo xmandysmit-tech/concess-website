@@ -8,7 +8,8 @@
     { "src": "partnerships/**", "use": "@vercel/static" },
     { "src": "vids/**", "use": "@vercel/static" },
     { "src": "fotografie/**", "use": "@vercel/static" },
-    { "src": "events/**", "use": "@vercel/static" }
+    { "src": "events/**", "use": "@vercel/static" },
+    { "src": "images/**", "use": "@vercel/static" }
   ],
   "routes": [
     { "src": "/bg-creators.jpg", "dest": "/bg-creators.jpg" },
@@ -18,6 +19,7 @@
     { "src": "/vids/(.*)", "dest": "/vids/$1" },
     { "src": "/fotografie/(.*)", "dest": "/fotografie/$1" },
     { "src": "/events/(.*)", "dest": "/events/$1" },
+    { "src": "/images/(.*)", "dest": "/images/$1" },
     { "src": "/(.*)", "dest": "/index.html" }
   ]
 }
