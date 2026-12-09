@@ -452,7 +452,7 @@
   .cr-chip-icon{width:15px;height:15px;flex-shrink:0;opacity:.65;}
   .cr-chip-lbl{font-size:.56rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;opacity:.5;flex:1;}
   .cr-chip-n{font-weight:800;font-size:.9rem;letter-spacing:-0.02em;}
-  @media(max-width:640px){.cr-stat-chips{flex-direction:row;flex-wrap:wrap;}.cr-chip{width:auto;flex:1 1 calc(50% - 5px);}#crchips0 .cr-chip{flex:1 1 calc(50% - 5px);}#crchips0 .cr-chip:first-child{flex:1 1 100%;}}
+  @media(max-width:640px){.cr-stat-chips{flex-direction:row;flex-wrap:wrap;gap:8px;}.cr-chip{width:auto;flex:1 1 calc(50% - 4px);}#crchips0 .cr-chip{flex:0 0 calc(50% - 4px);}#crchips0 .cr-chip:first-child{flex:0 0 100%;width:100%;}}
   .cr-body{display:flex;flex-direction:column;border-bottom:1px solid var(--border);}
   .cr-bio-col{padding:28px 28px 0;border-right:none;border-bottom:none;}
   .cr-bio-lbl{font-size:.58rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;}
@@ -2083,7 +2083,6 @@ function selectSvc(idx){
 
 
   // Init
-  showPage('home');
   try { selectSvc(0); } catch(e) {}
   setTimeout(function(){
     document.querySelectorAll('.rv,.cc,.crc,.cta,.p-cc,.st-item,.sw-item,.svc-card,.cg-card,.studio-card').forEach(function(el){
