@@ -1883,10 +1883,16 @@ function handleContactSubmit(e) {
     }
     var page = pageFromPath();
     if (!page) {
-      var s;
-      try { s = sessionStorage.getItem('cncs_page'); } catch(e){}
-      if (!s) try { s = localStorage.getItem('cncs_page'); } catch(e){}
-      page = valid.indexOf(s) !== -1 ? s : 'home';
+      var isReload = false;
+      try { isReload = performance.getEntriesByType('navigation')[0].type === 'reload'; } catch(e){}
+      if (isReload) {
+        var s;
+        try { s = sessionStorage.getItem('cncs_page'); } catch(e){}
+        if (!s) try { s = localStorage.getItem('cncs_page'); } catch(e){}
+        page = valid.indexOf(s) !== -1 ? s : 'home';
+      } else {
+        page = 'home';
+      }
     }
     // Set initial history state so popstate fires correctly on back
     var initPath = '/' + (page === 'home' ? '' : page);
