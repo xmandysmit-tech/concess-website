@@ -2498,7 +2498,6 @@ function selectSvc(idx){
 
 </script>
 
-<style>#pw-gate{position:fixed;inset:0;z-index:99999;background:#0e0c09;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;font-family:inherit}#pw-gate h2{color:#fff;font-size:1.1rem;letter-spacing:.08em;opacity:.7;margin:0}#pw-gate input{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:8px;color:#fff;font-size:1rem;padding:12px 18px;outline:none;width:220px;text-align:center}#pw-gate button{background:#c9a96e;color:#0e0c09;border:none;border-radius:8px;padding:12px 28px;font-size:.9rem;font-weight:600;cursor:pointer;letter-spacing:.04em}#pw-gate .err{color:#e88;font-size:.8rem;min-height:16px}</style><div id="pw-gate"><h2>TOEGANGSCODE</h2><input id="pw-in" type="password" placeholder="Voer code in" onkeydown="if(event.key==='Enter')checkPw()"><button onclick="checkPw()">Bevestig</button><div class="err" id="pw-err"></div></div><script>function checkPw(){var v=document.getElementById('pw-in').value;if(v==='Concess-web26'){document.getElementById('pw-gate').style.display='none';localStorage.setItem('ccs_access','1');}else{document.getElementById('pw-err').textContent='Onjuiste code';}}if(localStorage.getItem('ccs_access')==='1')document.getElementById('pw-gate').style.display='none';</script>
 <script>(function(){
   var g='linear-gradient(to bottom,rgba(22,19,13,.05) 0%,rgba(22,19,13,.78) 100%)';
   var c=document.getElementById('bg-creators');
